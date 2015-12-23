@@ -11,12 +11,24 @@ vi introduction.js  content:   console.log('hello');    :wq
 javascripting verify introduction.js  
 
 #2 VARIABLES 
-
+> variables.js
+vi variables.js
+var example = 'some string';
+console.log(example);
+javascripting run variables.js
+javascripting verify variables.js
 
 #3 STRINGS
-
+vi strings.js
+var someString = 'this is a string'; 
+console.log(someSting);
+javascripting verify strings.js
 
 #4 STRING LENGTH 
+vi string-length.js
+var example ='example string';
+console.log(example.length);
+javascripting verify string-length.js
 
 #5 REVISING STRINGS 
 
