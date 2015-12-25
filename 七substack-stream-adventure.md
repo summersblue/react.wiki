@@ -1,8 +1,11 @@
 #1  BEEP BOOP
-
+cat program.js 
+console.log('beep boop');
 #2 MEET PIPE
 
 #3 INPUT OUTPUT
+
+
 #4 TRANSFORM
 #5 LINES
 #6  CONCAT
