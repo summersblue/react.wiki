@@ -1,4 +1,8 @@
 #00 Install npm 
+git clone --recursive git://github.com/isaacs/npm.git 
+cd npm 
+node cli.js install npm -gf 
+
 #01 Dev Environment
  npm install npm -g
 You have version 3.3.12, but the latest is 3.5.2
