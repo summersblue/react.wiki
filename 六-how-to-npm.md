@@ -1,12 +1,25 @@
 #00 Install npm 
 #01 Dev Environment
+ npm install npm -g
+You have version 3.3.12, but the latest is 3.5.2
+Run `npm install npm -g` to upgrade it
+
 # 02 Login
+`npm adduser`
+`npm whoami`
+
 #03 Start A Project
+npm init --scope=summersblue
+
 #04 Install A Module
+npm install @linclark/pkg
+
 #05 Listing Dependencies
 #06 npm Test
 #07 Package Niceties
 #08 Publish
+npm publish
+
 #09 Version
 #10 Publish Again
 #11 Dist Tag 
