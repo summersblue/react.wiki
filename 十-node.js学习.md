@@ -23,5 +23,94 @@ wget https://nodejs.org/dist/v4.2.4/node-v4.2.4-linux-x64.tar.gz
 tar zxvf node-xx.tar.gz
 ./configure;make;make install
 node -v
+npm -v
+
+##Mac下安装Nodejs 
+升级系统到最新
+升级 xcode:
+xcode-select -p
+xcode-select --install
+
+安装 homebrew
+参考文章 http://www.cnblogs.com/zhangran/p/3679333.html
+安装node之前
+安装homebrew 只需要在terminal 执行:
+
+1
+ruby -e "$(curl -fsSkL https://raw.github.com/Homebrew/homebrew/go/install)"
+ 我是刚开始用mac啊，看到上面的ruby了吧，没错啦，mac osx是自带ruby环境的，还自带python呢，很爽啊。
+
+3. 执行上面命令过程中，会提醒安装xcode的某个工具，听它的，装上呗，按提示来。。。。。安装真慢。。
+
+4. 经过漫长的等待后，安装完成。执行 brew doctor 命令。这是homebrew 完成后必须做的一件事，检查homebrew
+
+各模块是否正常。
+
+ruby -v
+2.0
+python -v
+2.7.6
+sudo brew install node git mongodb
 
 
+##切换node 版本
+npm install -g
+n 0.10.22
+
+安装Node、Express
+
+1. brew install node . 该命令执行后，自动装好node和npm。
+
+2. 安装express。
+
+　　1.不要以为只是简单的 npm install express -g 。在mac上全局安装要加sudo 。
+
+　　2.不要以为只是简单的sudo npm install express -g。这样安装过程一点问题没有，可express －V就是没有出现
+
+      版本号。 纠结了一天。想到最近express升级到4.x了，不会是这样吧。于是尝试了加版本号的方式。
+
+      执行sudo npm install express@3.0.6 －g。执行express －V OK 成功。反正我也不想装4.x 。-_-#
+
+ 
+
+ 安装Mongodb
+
+1.用brew安装mongodb之前先把brew升级。 
+
+1
+brew update
+2. 最简单、直接的方式安装mongodb，会默认安装到 /usr/local/bin 目录中。
+
+1
+brew install mongodb 
+3. mongodb安装完后需要一个存储数据库内容的目录。
+
+1
+mkdir -p /usr/local/data/db            创建一个data/db 目录。
+ 4. 启动mongodb
+
+1
+mongod --dbpath /usr/local/data/db    
+ 5. 打开一个新的命令行工具，执行 mongo，便进入了mongo命令行操作界面。
+
+
+
+## web浏览器代码测试
+var http = require('http')
+var server = http.createServer(function(req,res){
+	res.writeHead(200,{'Content-Type':'text/plain'})
+	res.end('Hello Node.js\n')
+}
+
+)
+server.listen(1337,'127.0.0.1')
+
+
+console.log('Server running at http://127.0.0.1:1337/')
+
+
+
+###模块分类
+核心模块  http fs path..
+文件模块  var uitl = require('./util.js')
+第三方模块 var promise = require('bluebird')
