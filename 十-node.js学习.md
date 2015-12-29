@@ -15,6 +15,8 @@ python 2.6 or 2.7
              yum -y groupinstall "Development Tools"
 
 
+
+
 ## 源码安装
 ###下源码
 cd /usr/local/src
@@ -114,3 +116,93 @@ console.log('Server running at http://127.0.0.1:1337/')
 核心模块  http fs path..
 文件模块  var uitl = require('./util.js')
 第三方模块 var promise = require('bluebird')
+
+
+
+
+
+##url
+dennydeMacBook-Pro:school denny$ node
+> url
+{ parse: [Function: urlParse],
+  resolve: [Function: urlResolve],
+  resolveObject: [Function: urlResolveObject],
+  format: [Function: urlFormat],
+  Url: [Function: Url] }
+> url.parse('http://www.imooc.com/qadetail/82074?t=115725#id_115725')
+Url {
+  protocol: 'http:',
+  slashes: true,
+  auth: null,
+  host: 'www.imooc.com',
+  port: null,
+  hostname: 'www.imooc.com',
+  hash: '#id_115725',
+  search: '?t=115725',
+  query: 't=115725',
+  pathname: '/qadetail/82074',
+  path: '/qadetail/82074?t=115725',
+  href: 'http://www.imooc.com/qadetail/82074?t=115725#id_115725' }
+> url.parse('http://www.imooc.com:80/qadetail/82074?t=115725#id_115725')
+Url {
+  protocol: 'http:',
+  slashes: true,
+  auth: null,
+  host: 'www.imooc.com:80',
+  port: '80',
+  hostname: 'www.imooc.com',
+  hash: '#id_115725',
+  search: '?t=115725',
+  query: 't=115725',
+  pathname: '/qadetail/82074',
+  path: '/qadetail/82074?t=115725',
+  href: 'http://www.imooc.com:80/qadetail/82074?t=115725#id_115725' }
+> url.parse('http://www.imooc.com:80/qadetail/82074?t=115725#id_115725',true)
+Url {
+  protocol: 'http:',
+  slashes: true,
+  auth: null,
+  host: 'www.imooc.com:80',
+  port: '80',
+  hostname: 'www.imooc.com',
+  hash: '#id_115725',
+  search: '?t=115725',
+  query: { t: '115725' },
+  pathname: '/qadetail/82074',
+  path: '/qadetail/82074?t=115725',
+  href: 'http://www.imooc.com:80/qadetail/82074?t=115725#id_115725' }
+> url.parse('http://www.imooc.com:80/qadetail/82074?t=115725#id_115725',true,true)
+Url {
+  protocol: 'http:',
+  slashes: true,
+  auth: null,
+  host: 'www.imooc.com:80',
+  port: '80',
+  hostname: 'www.imooc.com',
+  hash: '#id_115725',
+  search: '?t=115725',
+  query: { t: '115725' },
+  pathname: '/qadetail/82074',
+  path: '/qadetail/82074?t=115725',
+  href: 'http://www.imooc.com:80/qadetail/82074?t=115725#id_115725' }
+
+## querystring
+> querystring.stringify({name:'scott',course:['jade','node'],from:''})
+'name=scott&course=jade&course=node&from='
+> querystring.stringify({name:'scott',course:['jade','node'],from:''},',')
+'name=scott,course=jade,course=node,from='
+> querystring.stringify({name:'scott',course:['jade','node'],from:''},',',':')
+'name:scott,course:jade,course:node,from:'
+> querystring.parse('name=scott,course=jade,course=node,from=',',')
+{ name: 'scott', course: [ 'jade', 'node' ], from: '' }
+> querystring.parse('name=scott,course=jade,course=node,from=')
+{ name: 'scott,course=jade,course=node,from=' }
+> querystring.parse('name=scott,course=jade,course=node,from:',',',':')
+{ 'name=scott': '',
+  'course=jade': '',
+  'course=node': '',
+  from: '' }
+> querystring.escape('<哈哈>')
+'%3C%E5%93%88%E5%93%88%3E'
+> querystring.unescape('%3C%E5%93%88%E5%93%88%3E')
+'<哈哈>'
