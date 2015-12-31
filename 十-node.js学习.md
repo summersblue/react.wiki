@@ -231,4 +231,7 @@ https://nodejs.org/docs/v0.10.36/api/http.html
 
 https://github.com/joyent/node/tree/v0.12
 ## HTTP 性能测试 
- 
+ apache ab
+ab -n1000 -c10 http://localhost:2015/
+
+##HTTP 小爬虫
