@@ -226,3 +226,9 @@ I/o
 
 ##HTTP 源码解读之先了解作用域、上下文
 
+##5-8 HTTP源码解读
+https://nodejs.org/docs/v0.10.36/api/http.html
+
+https://github.com/joyent/node/tree/v0.12
+## HTTP 性能测试 
+ 
