@@ -235,3 +235,7 @@ https://github.com/joyent/node/tree/v0.12
 ab -n1000 -c10 http://localhost:2015/
 
 ##HTTP 小爬虫
+借助ｈｔｔｐ　ａｐｉ
+
+###事件模块小插曲
+http://www.imooc.com/video/8525
