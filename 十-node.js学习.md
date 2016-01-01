@@ -239,3 +239,59 @@ ab -n1000 -c10 http://localhost:2015/
 
 ###事件模块小插曲
 http://www.imooc.com/video/8525
+
+
+[node.js] 解决sublime console中乱码的问题
+
+ var EventEmitter = require('events');
+ var life = new EventEmitter();
+ life.setMaxListeners(21)
+// //addEventListener
+function water(who){
+	console.log('给' + who + '倒水')
+}
+
+ life.on('ask anwei',water)
+
+ life.on('ask anwei',function(who){
+
+	console.log('让' + who +'做饭');
+}) 
+ life.on('ask anwei',function(who){
+
+	console.log('让' + who +'做饭');
+}) 
+
+
+
+
+ life.on('ask anwei',function(who){
+
+	console.log('让' + who +'做饭');
+}) 
+ 
+
+      life.on('求',function(who){
+
+	console.log('to' + who +'买 衣服');
+})
+         life.on('ask anwei',function(who){
+
+	console.log('to' + who +'walk');
+})
+
+ life.removeListener('ask anwei', water);
+ console.log(life.listeners('qiu anwei').length);
+ console.log(life.listenerCount(life,'qiu anwei'))
+var hasConfortListener = life.emit('ask anwei','hanzi')
+//var hasLovedListener   = life.emit('求玩',‘妹子’)
+var hasPlayedListener =  life.emit('求','妹子')
+
+
+console.log(hasConfortListener)
+console.log(hasPlayedListener)
+
+
+### request方法
+
+
