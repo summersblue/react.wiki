@@ -27,7 +27,7 @@
 ##项目结构初始化
 imooc/
 npm init //初始化，出现 jason
-npm install express
+npm install express moment  kerberos
 npm install jade
 npm install mongoose
 sudo npm install bower -g
@@ -60,3 +60,82 @@ imooc/
       -admin.jade
       -list.jade
  - app.js
+
+##测试前端流程
+-localhost:3000
+-localhost:3000/movie/1
+-localhost:3000/admin/movie
+-localhost:3000/admin/list
+
+#2-2 创建四个jade视图及入口文件中处理
+
+app.js
+var express = require('express')
+var port = process.env.PORT ||3000
+var app = express()
+app.set('views','./views')
+//app.set('views',path.join(__dirname,'views'))
+//app.set('views',__dirname + '\\views')
+app.set('view engine','jade')
+app.listen(port)
+
+console.log('imooc start on port ' + port)
+
+//index page
+app.get('/',function(req,res){
+
+	res.render('index',{
+		title: 'imooc 首页'
+	})
+})
+
+//detail page
+app.get('/movie/:id',function(req,res){
+
+	res.render('detail',{
+		title: 'imooc 详情页'
+	})
+})
+
+//admin page
+app.get('/admin/movie',function(req,res){
+
+	res.render('admin',{
+		title: 'imooc 后台录入页'
+	})
+})
+
+//list page
+app.get('/admin/list',function(req,res){
+
+	res.render('list',{
+		title: 'imooc 列表页'
+	})
+})
+---
+index.jade
+doctype
+html
+	head
+		meta(chartset="utf-8")
+		title #{title}
+	body
+	h1 #{title}
+--
+#2.3 伪造模板数据跑通前后端交互流程
+
+-Imooc/
+  -node_modules/
+  -bower_components/
+   -views/
+           -includes/
+                    -header.jade
+           -pages/
+                   -index.jade
+                   -detail.jade
+                   -admin.jade
+                   -list.jade
+          -layout.jade
+-app.js
+
+  
