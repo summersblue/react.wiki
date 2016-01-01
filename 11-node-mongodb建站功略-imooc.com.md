@@ -24,17 +24,17 @@
 
 #2-1 Node入口文件分析和目录初始化
 
-项目结构初始化
+##项目结构初始化
 imooc/
 npm init //初始化，出现 jason
 npm install express
 npm install jade
 npm install mongoose
-npm install bower -g
+sudo npm install bower -g
 
 bower install bootstrap
 
-入口文件编码
+##入口文件编码
 var express = require('express')
 var app = express()
 app.set('view engine','jade')
@@ -50,3 +50,13 @@ res.render('index',{title:'imooc'}) //index.jade
 // title #{title}
 
 
+##创建视图
+imooc/
+ - node_modules/
+ - bower_components/
+ - views/
+      -index.jade
+      -detail.jade
+      -admin.jade
+      -list.jade
+ - app.js
