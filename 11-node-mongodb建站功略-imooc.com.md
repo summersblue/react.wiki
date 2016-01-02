@@ -246,3 +246,67 @@ flash:'http://player.youku.com/player.php/sid/XNjA1Njc0NTUy/v.swf'
 // 演示代码都在http://www.imlwj.com/blog/?p=55 还有讲解，仔细阅读
 
 #3-1 mongodb模式模型设计及编码 
+##设计数据库模型
+-schema
+-Model         -->   Mongoose  --> Mongodb
+-Documents
+
+## Schema -模式定义
+var mongoose = require('mongoose')
+var MovieSchema = new mongoose.Schema({
+doctor:String,
+title:String,
+language:String,
+country:String,
+year:Number,
+summary:String
+})
+
+##Model - 模型
+var mongoose = require('mongoose')
+var MovieSchema = require('../schemas/movie')
+
+var Movie = mongoose.model(
+'Movie',
+MovieSchema
+）
+module.exports = Movie
+
+## Documents - 文档实例化
+var Movie = require('./models/movie')
+var movie = new Movie({
+title: '机械战警',
+doctor: '何里',
+year:2018
+})
+movie.save(function(err){
+if(err) return handleError(err)
+})
+
+##Documents -数据库批量查询
+var Movie = require('./models/movie')
+app.get('/',function(req,res){
+Movie
+ .find({})
+ exec(function(err,movies){
+ res.render('index',{
+title:'imcooc首页',
+movies:movies
+})
+})
+})
+
+##开发后端逻辑
+-Imooc/
+ -node_modules/
+ -bower_components/
+ -views/
+   - *.jade
+ -modules/
+   -movie.js
+ -schemas/
+   - movie.js
+-app.js
+
+
+##3-2 编写数据库交互代码 
