@@ -34,6 +34,14 @@ sudo npm install bower -g
 
 bower install bootstrap
 
+--
+用Homebrew安装主角MongoDB
+ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go)"
+
+brew install mongodb
+在终端输入mongod启动MongoDB的服务
+再打开一个新的终端窗口输入mongo命令
+--
 ##入口文件编码
 var express = require('express')
 var app = express()
@@ -310,3 +318,5 @@ movies:movies
 
 
 ##3-2 编写数据库交互代码 
+
+## 3-3 删除功能及项目生成配置文件
