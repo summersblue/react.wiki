@@ -307,3 +307,5 @@ twer 7749 0.0 0.0 4384 832 pts/8 S+ 20:37 0:00 grep --color=auto node
 
 
 源码加讲解。http://www.imlwj.com/blog/?p=55
+测试新项目时，记得npm install express body-parser path mongoose underscore moment jade bootstrap
+ 
