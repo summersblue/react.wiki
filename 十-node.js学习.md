@@ -304,3 +304,6 @@ ps aux | grep node
 twer 7668 4.3 1.0 42060 10708 pts/1 Sl+ 20:36 0:00 node server 
 twer 7749 0.0 0.0 4384 832 pts/8 S+ 20:37 0:00 grep --color=auto node
 从输出可以看见进程PID7668在使用，所以我们必须杀掉这顽固分子，运行kill -9 7668. Ok，一键搞定，可以重新开启server了
+
+
+源码加讲解。http://www.imlwj.com/blog/?p=55
