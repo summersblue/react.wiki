@@ -309,3 +309,68 @@ twer 7749 0.0 0.0 4384 832 pts/8 S+ 20:37 0:00 grep --color=auto node
 源码加讲解。http://www.imlwj.com/blog/?p=55
 测试新项目时，记得npm install express body-parser path mongoose underscore moment jade bootstrap
  
+
+#www.imooc.comREACT入门
+#1课程介绍
+
+应用场景
+1复杂场景下的高性能
+2 重用组件库，组件组合
+3 "懒"
+前置知识
+1 JS，CSS基础
+2 Sass,Compass,
+3 Yeoman,Grunt,Webpack
+4 CommonJS,NodeJS
+5 Git,GitHub
+三点
+1 借外力学习 
+2 坚持
+3 
+
+## React-JSX-Style
+JS+XML
+
+--
+test.js
+<script src="https://facebook.github.io/react/js/jsfiddle-integration-babel.js"></script>
+
+<div id="container">
+    <!-- This element's contents will be replaced with your component. -->
+</div>
+var Hello = React.createClass({
+    render: function() {
+    var styleObj ={
+         color: 'red',
+         fontSize: '44px'
+        }
+        return <div style={styleObj}>Hello {this.props.title}{this.props.name}</div>;
+    }
+});
+ 
+ReactDOM.render(
+	<Hello name="World" title = "Mr" />,
+    document.getElementById('container')
+ document.getElementById('container').style.paddingLeft = '104px';
+
+);
+
+
+#301 React-Components-Lifecycle
+
+react.renderComponent()
+Mounted:React Components被render解析生成对应的DOM节点，并被插入浏览器DOM结构的一个过程
+Updated
+setState() or setProps()  --> render() --> Updated
+一个mounted的react components被重新render的过程
+
+umounted : React.unmountAndReleaseReactRootNode()
+一个mounted的React Components对应的DOM节点被从DOM结构中移除的这样一个过程
+
+
+
+
+
+
+
+
