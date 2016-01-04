@@ -367,7 +367,16 @@ setState() or setProps()  --> render() --> Updated
 umounted : React.unmountAndReleaseReactRootNode()
 一个mounted的React Components对应的DOM节点被从DOM结构中移除的这样一个过程
 
+每一个状态React都封装了对应的hook函数
 
+Lifecycle
+Mounting                  Updating                        unmounting           
+getDefaultProps()        componentWillReceiveProps         componentWillUnmount
+getInitialState()        shouldComponentUpdate
+componentWillMount       true/false
+render                    componentWillUpdate
+componentDidMount         render
+                          componentDidUpdate
 
 
 
